@@ -19,13 +19,16 @@
     <button onclick="loadSite()">Go</button>
   </div>
 
-  <iframe id="viewer" src="/proxy?url=https%3A%2F%2Fexample.com"></iframe>
+  <iframe id="viewer" src="/api/proxy?url=https%3A%2F%2Fexample.com"></iframe>
 
   <script>
     function loadSite() {
-      const url = document.getElementById('urlInput').value.trim();
+      let url = document.getElementById('urlInput').value.trim();
       if (url) {
-        document.getElementById('viewer').src = `/proxy?url=${encodeURIComponent(url)}`;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://' + url;
+        }
+        document.getElementById('viewer').src = `/api/proxy?url=${encodeURIComponent(url)}`;
       }
     }
 

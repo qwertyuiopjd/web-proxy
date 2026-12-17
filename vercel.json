@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "proxy.js": {
+      "runtime": "@vercel/node@3.0.0"
+    }
+  },
+  "rewrites": [
+    { "source": "/proxy", "destination": "/proxy.js" }
+  ]
+}

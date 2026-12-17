@@ -13,7 +13,7 @@ export default async function handler(req, res) {
 
     const response = await fetch(targetUrl, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36'
       },
       redirect: 'follow'
     });
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
         if (href && !href.startsWith('#') && !href.startsWith('javascript:')) {
           try {
             const absoluteUrl = new URL(href, targetUrl).href;
-            $(el).attr('href', `/proxy?url=${encodeURIComponent(absoluteUrl)}`);
+            $(el).attr('href', `/api/proxy?url=${encodeURIComponent(absoluteUrl)}`);
           } catch (e) {}
         }
       });
